@@ -18,3 +18,15 @@ Tenant-scoped product identities will link to material declarations, provenance 
 - Public views must expose only published/approved fields.
 - Evidence should be stored as secure references or through a separately designed upload service; no arbitrary file upload is included in the foundation.
 - Sustainability data is attributed information, not independent certification.
+
+## Milestone 2 domain and API
+- `/api/auth/*`: organization registration/login, refresh rotation, logout and current profile.
+- `/api/products`: tenant-scoped product identity registry with search and pagination.
+- `/api/products/:id/materials`: composition declarations; aggregate percentages are capped at 100%.
+- `/api/products/:id/provenance`: sourcing, manufacturing, shipping, quality and circularity events.
+- `/api/products/:id/service-records`: inspections, maintenance, repair and refurbishment history.
+- `/api/products/:id/transfers`: ownership transfer history.
+- `/api/products/:id/disclosures`: source-attributed product and sustainability claims.
+- `/api/public/passports/:publicId`: published, explicitly public passport projection.
+
+Every internal record is tenant-scoped using the authenticated membership. Public passport projections include only published product identity and records explicitly marked public. Source URLs for disclosures must use HTTPS. No file upload, QR image generation, external supplier integration, product scanning or independent certification is implemented in this milestone.
