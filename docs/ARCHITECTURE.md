@@ -39,3 +39,10 @@ Every internal record is tenant-scoped using the authenticated membership. Publi
 - Product detail verifies the full internal chain in sequence order. Verification fails on sequence gaps/reordering, previous-hash mismatch or payload digest mismatch.
 - Public passport projection includes only explicitly public event fields and does not expose internal event hashes or private chain records.
 - Event records have no update/delete endpoint. Corrective history is append-only; corrections are represented by a subsequent event.
+
+
+## Milestone 6 supplier assurance boundary
+- Supplier profiles and qualification assessments are tenant-owned records. No supplier-supplied organization identifier is accepted; all reads/writes bind to the authenticated principal's active membership.
+- Assessment versions are append-only. The unique tenant/supplier/version index protects version identity; reviews use a conditional `status: submitted` update to prevent double decisions.
+- Only owner/admin can approve or reject; supplier, manufacturer and authorized workspace roles can submit assessments. Every mutation emits an audit event.
+- Evidence is metadata-only: HTTPS references, optional SHA-256 digests and expiry dates. The API neither uploads files nor fetches referenced URLs.
