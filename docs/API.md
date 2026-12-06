@@ -65,3 +65,11 @@ Corrective actions are scoped to the authenticated workspace and linked to an ex
 - `POST /suppliers/:id/assessments` — owner/admin/manufacturer/supplier submits a new immutable version (`scope,responses[],evidence[]`). Evidence includes label, HTTPS reference, optional SHA-256 and expiry date; no file upload or URL retrieval occurs.
 - `PATCH /supplier-assessments/:id/review` — owner/admin approves or rejects a submitted assessment with at least 10 characters of rationale. A decision is terminal for that version; a later submission creates a new version.
 - Supplier and assessment queries always use the authenticated membership's organization ID. Creation and submission actors are server-derived. Supplier creation and every submission/review are written to the audit trail.
+
+
+## Regulatory market-access dossiers (Milestone 7)
+- `GET /regulatory-dossiers?status=&marketCode=&productId=&page=&limit=` — tenant-scoped dossier register. Each item includes an expiry-aware `validityStatus` projection (`expired`, `valid`, `submitted`, or `rejected`).
+- `POST /products/:id/regulatory-dossiers` — owner/admin/manufacturer submits a dossier for a product. Required fields: `marketCode,framework,requirement,assessmentNotes,validUntil,evidence[]`. Evidence requires a label and HTTPS reference; SHA-256 and evidence expiry are optional.
+- `PATCH /regulatory-dossiers/:id/review` — owner/admin approves or rejects a submitted dossier with at least 10 characters of review rationale. Expired dossiers cannot be approved; review is conditional to prevent duplicate decisions.
+- Dossiers are tenant-scoped using active membership context. New evidence or revised obligations create a new immutable version. All submissions and decisions are audited.
+- Evidence references are metadata only; no file upload, URL fetching, regulatory-rule engine, or legal compliance certification is provided.
