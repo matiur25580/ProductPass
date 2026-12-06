@@ -46,3 +46,11 @@ Every internal record is tenant-scoped using the authenticated membership. Publi
 - Assessment versions are append-only. The unique tenant/supplier/version index protects version identity; reviews use a conditional `status: submitted` update to prevent double decisions.
 - Only owner/admin can approve or reject; supplier, manufacturer and authorized workspace roles can submit assessments. Every mutation emits an audit event.
 - Evidence is metadata-only: HTTPS references, optional SHA-256 digests and expiry dates. The API neither uploads files nor fetches referenced URLs.
+
+
+## Milestone 7 regulatory dossier boundary
+- RegulatoryDossier records are tenant/product scoped and reject client-supplied organization identifiers. Product ownership is verified before creation.
+- The unique organization/product/market/framework/version index protects immutable version identity; review decisions are terminal and use conditional updates.
+- Only owner/admin can approve or reject; owner/admin/manufacturer can submit. Review rationale is mandatory and expired dossiers cannot be approved.
+- Evidence is reference metadata only (HTTPS URL, optional SHA-256 digest and evidence expiry). The API never uploads or fetches evidence.
+- Expiry-aware validity is projected at read time. A dossier being approved is an internal workflow decision, not an external regulatory certification.
