@@ -47,3 +47,12 @@ Tenant scope is derived from active membership and never from a client-supplied 
 
 ### Recall response controls
 Corrective actions are scoped to the authenticated workspace and linked to an existing workspace safety notice. The register records responsible party, priority, due date, status, resolution notes and optional HTTPS evidence reference. State changes and creation are appended to the workspace audit trail. Closed notices cannot receive new actions; completed and cancelled actions are terminal. Overdue counts include open or in-progress actions whose due date has passed.
+
+ 
+## Chain of custody (Milestone 5)
+- `POST /products/:id/chain-events` — append a lifecycle event. Supported types: sourced, manufactured, quality_verified, shipped, received, transferred, repaired, refurbished, recycled, destroyed and other.
+- `GET /products/:id` now includes `chainEvents` and `chainIntegrity` for the authenticated tenant.
+- Every event is chained with SHA-256, a previous-event digest and unique per-product sequence. Concurrent sequence collisions retry; event records are append-only.
+- HTTPS references and optional SHA-256 evidence digests are metadata only; no file upload is performed.
+- `publiclyVisible=true` opts a safe event projection into the public passport; internal events and hashes remain private.
+- Verification checks sequence continuity, previous hashes and event payload digests. A failed check reports the first broken sequence.

@@ -33,3 +33,13 @@ Public product claims require source attribution and are not independent certifi
 - Responsible party, priority, due date, action type and HTTPS evidence references.
 - Audited action state transitions with mandatory completion/cancellation rationale.
 - Open, in-progress, completed and overdue operational metrics in the workspace.
+
+ 
+## Milestone 5 — Tamper-evident chain of custody
+- Append-only product traceability events for sourcing, manufacture, quality verification, shipment, receipt, transfer, repair, refurbishment, recycling and end-of-life.
+- Each event includes actor, event time, counterparty/location, HTTPS evidence reference and optional evidence SHA-256.
+- Per-product SHA-256 hash chaining with a unique sequential index and genesis hash.
+- Duplicate-key retry protects concurrent appends from creating duplicate sequence numbers.
+- Tenant-scoped integrity verification detects payload tampering, missing events and broken hash links.
+- Public passports show only events explicitly marked public; internal events remain private.
+- Corrections are recorded as new events; no event update/delete API is provided.
