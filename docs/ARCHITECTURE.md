@@ -30,3 +30,12 @@ Tenant-scoped product identities will link to material declarations, provenance 
 - `/api/public/passports/:publicId`: published, explicitly public passport projection.
 
 Every internal record is tenant-scoped using the authenticated membership. Public passport projections include only published product identity and records explicitly marked public. Source URLs for disclosures must use HTTPS. No file upload, QR image generation, external supplier integration, product scanning or independent certification is implemented in this milestone.
+
+ 
+## Milestone 5 tamper-evident chain of custody
+- **PassportChainOfCustodyEvent** is append-only and tenant/product scoped. Immutable fields include sequence, event type/time, location, counterparty, description, HTTPS reference, optional evidence SHA-256, public visibility, actor, previous hash and event hash.
+- Unique `{organizationId, productId, sequence}` index serializes concurrent append attempts: duplicate-key collisions retry from the latest committed head.
+- Hash input is a canonical ordered payload containing tenant, product, sequence, event data, actor and previous hash. Sequence 1 links to a 64-character zero genesis hash.
+- Product detail verifies the full internal chain in sequence order. Verification fails on sequence gaps/reordering, previous-hash mismatch or payload digest mismatch.
+- Public passport projection includes only explicitly public event fields and does not expose internal event hashes or private chain records.
+- Event records have no update/delete endpoint. Corrective history is append-only; corrections are represented by a subsequent event.
