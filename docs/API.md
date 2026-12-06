@@ -32,3 +32,10 @@ Tenant scope is derived from active membership and never from a client-supplied 
 - `GET /analytics/portfolio` — tenant-scoped portfolio completeness, product-level material coverage, recycled-content declarations, lifecycle/service activity, disclosure coverage and category distribution.
 - `GET /analytics/products/:id` — one product's explainable portfolio intelligence record.
 - Completeness is deterministic documentation coverage (identity 20%, materials up to 25%, provenance 20%, service history 15%, disclosures 10%, published status 10%). It is not an environmental-performance rating, regulatory assessment or certification.
+
+\n## Safety and recall readiness (Milestone 4)
+- `GET /safety-notices?status=` — tenant-scoped safety alerts, recalls, service bulletins and sustainability corrections.
+- `POST /safety-notices` — create a draft notice using product codes and optional tenant-owned batch numbers.
+- `PATCH /safety-notices/:id/status` — publish or close a notice. Only published notices appear on affected public passports.
+- Public passport lookup returns published notice title, severity, public summary, remediation instructions and publication date for matching product or batch.
+- Public summaries are intentionally separate from internal descriptions; source links are HTTPS metadata only.
