@@ -25,3 +25,11 @@ API liveness: `GET /api/health/live`; readiness: `GET /api/health/ready`.
 - **M2 — Digital passport operations:** product registry, materials, provenance, service history, ownership and public passport views.
 
 Public product claims require source attribution and are not independent certification.
+
+
+## Milestone 4 — Recall response & corrective-action assurance
+- Forward-only safety notice publication and closure lifecycle with concurrency protection.
+- Tenant-scoped corrective-action register linked to product safety notices.
+- Responsible party, priority, due date, action type and HTTPS evidence references.
+- Audited action state transitions with mandatory completion/cancellation rationale.
+- Open, in-progress, completed and overdue operational metrics in the workspace.
