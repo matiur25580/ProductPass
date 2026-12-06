@@ -33,9 +33,17 @@ Tenant scope is derived from active membership and never from a client-supplied 
 - `GET /analytics/products/:id` — one product's explainable portfolio intelligence record.
 - Completeness is deterministic documentation coverage (identity 20%, materials up to 25%, provenance 20%, service history 15%, disclosures 10%, published status 10%). It is not an environmental-performance rating, regulatory assessment or certification.
 
-\n## Safety and recall readiness (Milestone 4)
+
+## Safety and recall readiness (Milestone 4)
 - `GET /safety-notices?status=` — tenant-scoped safety alerts, recalls, service bulletins and sustainability corrections.
 - `POST /safety-notices` — create a draft notice using product codes and optional tenant-owned batch numbers.
-- `PATCH /safety-notices/:id/status` — publish or close a notice. Only published notices appear on affected public passports.
+- `PATCH /safety-notices/:id/status` — forward-only lifecycle: draft → published → closed. Reopening or skipping a state returns `409`. Only published notices appear on affected public passports.
+- `GET /safety-actions?status=&noticeId=&page=&limit=` — tenant-scoped corrective-action register and open/in-progress/completed/overdue summary.
+- `POST /safety-notices/:id/actions` — create a deadline-bound corrective action against a non-closed notice; supported types include containment, customer notification, repair, replacement, refund and investigation.
+- `PATCH /safety-actions/:id/status` — forward-only action lifecycle: open → in progress → completed, with cancellation available from open/in-progress. Completion requires resolution notes; cancellation requires a reason. Evidence references must use HTTPS.
 - Public passport lookup returns published notice title, severity, public summary, remediation instructions and publication date for matching product or batch.
 - Public summaries are intentionally separate from internal descriptions; source links are HTTPS metadata only.
+
+
+### Recall response controls
+Corrective actions are scoped to the authenticated workspace and linked to an existing workspace safety notice. The register records responsible party, priority, due date, status, resolution notes and optional HTTPS evidence reference. State changes and creation are appended to the workspace audit trail. Closed notices cannot receive new actions; completed and cancelled actions are terminal. Overdue counts include open or in-progress actions whose due date has passed.
