@@ -56,3 +56,12 @@ Corrective actions are scoped to the authenticated workspace and linked to an ex
 - HTTPS references and optional SHA-256 evidence digests are metadata only; no file upload is performed.
 - `publiclyVisible=true` opts a safe event projection into the public passport; internal events and hashes remain private.
 - Verification checks sequence continuity, previous hashes and event payload digests. A failed check reports the first broken sequence.
+
+
+## Supplier assurance (Milestone 6)
+- `GET /suppliers?status=&riskTier=&page=&limit=` — tenant-scoped supplier register.
+- `POST /suppliers` — owner/admin/manufacturer creates a supplier (`supplierCode,legalName,country,category,contactName,contactEmail,riskTier`).
+- `GET /suppliers/:id/assessments` — list versioned assessments for a tenant-owned supplier.
+- `POST /suppliers/:id/assessments` — owner/admin/manufacturer/supplier submits a new immutable version (`scope,responses[],evidence[]`). Evidence includes label, HTTPS reference, optional SHA-256 and expiry date; no file upload or URL retrieval occurs.
+- `PATCH /supplier-assessments/:id/review` — owner/admin approves or rejects a submitted assessment with at least 10 characters of rationale. A decision is terminal for that version; a later submission creates a new version.
+- Supplier and assessment queries always use the authenticated membership's organization ID. Creation and submission actors are server-derived. Supplier creation and every submission/review are written to the audit trail.

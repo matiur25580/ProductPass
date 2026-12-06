@@ -43,3 +43,10 @@ Public product claims require source attribution and are not independent certifi
 - Tenant-scoped integrity verification detects payload tampering, missing events and broken hash links.
 - Public passports show only events explicitly marked public; internal events remain private.
 - Corrections are recorded as new events; no event update/delete API is provided.
+
+
+## Milestone 6 — Supplier assurance & qualification
+- Tenant-scoped supplier register with risk tier, supplier identity and contact metadata.
+- Versioned supplier qualification assessments with structured responses and HTTPS evidence references plus optional SHA-256 digests.
+- Owner/admin review decisions (approved/rejected) with mandatory rationale; assessment submissions remain immutable and resubmission creates a new version.
+- Server-derived workspace scope, role-gated create/review actions and append-only audit events. Evidence is metadata only; no upload or remote fetch.
