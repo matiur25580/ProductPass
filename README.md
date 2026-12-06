@@ -50,3 +50,10 @@ Public product claims require source attribution and are not independent certifi
 - Versioned supplier qualification assessments with structured responses and HTTPS evidence references plus optional SHA-256 digests.
 - Owner/admin review decisions (approved/rejected) with mandatory rationale; assessment submissions remain immutable and resubmission creates a new version.
 - Server-derived workspace scope, role-gated create/review actions and append-only audit events. Evidence is metadata only; no upload or remote fetch.
+
+
+## Milestone 7 — Regulatory compliance & market access dossiers
+- Product- and tenant-scoped compliance dossiers by target market/jurisdiction and regulatory framework.
+- Immutable dossier versions with requirement statements, assessment notes, HTTPS evidence references, optional SHA-256 digests and validity dates.
+- Owner/admin review decisions with mandatory rationale; expired evidence cannot be approved.
+- Tenant-scoped dossier register with market/status filters and expiry-aware validity projection. ProductPass records evidence and workflow decisions; it does not provide legal advice or certify compliance.
