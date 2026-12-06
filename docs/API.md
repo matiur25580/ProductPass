@@ -1,0 +1,28 @@
+# ProductPass API (Milestone 2)
+
+All endpoints are prefixed with `/api`. Except the registration/login/refresh/logout endpoints and public passport lookup, requests require `Authorization: Bearer <accessToken>`.
+
+## Authentication
+- `POST /auth/register` — `{name,email,password,organizationName}`; password minimum 12 characters.
+- `POST /auth/login` — `{email,password}`.
+- `POST /auth/refresh` — `{refreshToken}`; rotates the opaque refresh token.
+- `POST /auth/logout` — `{refreshToken}`; revokes the presented refresh token.
+- `GET /auth/me` — current user, organization and role.
+
+## Products
+- `GET /products?q=&status=&page=&limit=` — tenant-scoped search and pagination.
+- `POST /products` — create product identity (`productCode,name,category`, optional brand/model/serial/batch/manufacture date/description).
+- `GET /products/:id` — product and associated lifecycle records.
+- `PATCH /products/:id` — update product identity.
+- `PATCH /products/:id/publish` — `{status:"published"|"draft"|"archived"}`; requires at least one material declaration to publish.
+- `POST /products/:id/materials` — material name, percentage, origin, recycled content and source reference. Combined declared percentages may not exceed 100.
+- `POST /products/:id/provenance` — sourcing/manufacturing/quality/shipping/customs/repair/recycling event.
+- `POST /products/:id/service-records` — inspection, maintenance, repair or refurbishment record.
+- `POST /products/:id/transfers` — ownership transfer record.
+- `POST /products/:id/disclosures` — source-attributed disclosure; source URL must be HTTPS.
+
+## Public passport
+- `GET /public/passports/:publicId` — published passport identity plus public materials, provenance, service history, latest recorded ownership transfer and non-expired public disclosures. The random public ID is suitable for use as a QR target; QR artwork generation is not included.
+
+## Governance and security
+Tenant scope is derived from active membership and never from a client-supplied organization ID. Roles gate product and lifecycle mutations. Public data is an explicit projection. Evidence URLs are references only; there is no upload endpoint. Disclosures remain attributed claims and are not independent certification.
