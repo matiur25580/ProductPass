@@ -27,7 +27,8 @@ All endpoints are prefixed with `/api`. Except the registration/login/refresh/lo
 ## Governance and security
 Tenant scope is derived from active membership and never from a client-supplied organization ID. Roles gate product and lifecycle mutations. Public data is an explicit projection. Evidence URLs are references only; there is no upload endpoint. Disclosures remain attributed claims and are not independent certification.
 
-\n## Circularity intelligence (Milestone 3)
+
+## Circularity intelligence (Milestone 3)
 - `GET /analytics/portfolio` — tenant-scoped portfolio completeness, product-level material coverage, recycled-content declarations, lifecycle/service activity, disclosure coverage and category distribution.
 - `GET /analytics/products/:id` — one product's explainable portfolio intelligence record.
 - Completeness is deterministic documentation coverage (identity 20%, materials up to 25%, provenance 20%, service history 15%, disclosures 10%, published status 10%). It is not an environmental-performance rating, regulatory assessment or certification.
