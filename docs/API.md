@@ -73,3 +73,13 @@ Corrective actions are scoped to the authenticated workspace and linked to an ex
 - `PATCH /regulatory-dossiers/:id/review` — owner/admin approves or rejects a submitted dossier with at least 10 characters of review rationale. Expired dossiers cannot be approved; review is conditional to prevent duplicate decisions.
 - Dossiers are tenant-scoped using active membership context. New evidence or revised obligations create a new immutable version. All submissions and decisions are audited.
 - Evidence references are metadata only; no file upload, URL fetching, regulatory-rule engine, or legal compliance certification is provided.
+
+
+## Warranty entitlements & claims (Milestone 8)
+- GET /warranties?productId=&status=&page=&limit= — tenant-scoped registrations with a computed coverageStatus (not_started, covered, expired or void).
+- POST /products/:id/warranties — owner/admin/manufacturer registers coverage for an owned product (serialNumber, customerName, purchasedAt, coverageStartsAt, coverageEndsAt, terms, optional HTTPS evidenceUrl). Serial numbers are unique within a workspace.
+- GET /warranty-claims?status=&warrantyId=&productId=&page=&limit= — tenant-scoped claim register.
+- POST /warranties/:id/claims — owner/admin/manufacturer/service_partner submits a claim. Server verifies the registration belongs to the active tenant and coverage is active at submission time.
+- PATCH /warranty-claims/:id/status — permitted roles advance claims through submitted → under_review → approved/rejected → fulfilled/closed. Every transition requires at least 10 characters of rationale and uses a conditional update to prevent concurrent decisions.
+- Claim numbers and actor/tenant IDs are server-generated. Registration, claim submission and every decision are audited. HTTPS evidence references are metadata only; no upload or URL fetching is performed.
+- This workflow records warranty administration; it is not legal adjudication, payment/refund processing or an external warranty-provider integration.
