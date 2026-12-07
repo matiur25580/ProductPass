@@ -71,3 +71,11 @@ Every internal record is tenant-scoped using the authenticated membership. Publi
 - Assessment requires a condition grade and inspection notes; processing requires a disposition. Recycling and parts-harvest completion requires recorded material names and positive recovered weights.
 - Each transition appends case history and an audit event. Evidence is an HTTPS reference only; no uploads, URL fetching or third-party recycler verification occur.
 - Recovered mass is deterministic aggregation of submitted weights, not a carbon, waste-diversion or environmental-performance score. Chain-of-custody events remain separately append-only and are not silently mutated by take-back updates.
+
+
+## Milestone 10 governance and audit boundary
+- AuditEvent tenant, actor, action, entity identity and metadata are immutable schema fields; no API update/delete path is exposed.
+- Audit queries always constrain `organizationId` from the authenticated principal. Only owner/admin roles can search or export audit history.
+- Query filters are bounded and validated: escaped text search, exact action/entity filters, ISO date windows, pagination capped at 100, and export capped at 5,000 records.
+- Compound indexes support tenant-scoped chronological review and entity-specific timelines. CSV output is generated client-side from the bounded JSON snapshot and neutralizes spreadsheet formula-leading cells.
+- Exported audit data is operational evidence, not a cryptographic signature, immutable external archive, legal opinion or compliance certification.
