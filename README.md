@@ -73,3 +73,10 @@ Public product claims require source attribution and are not independent certifi
 - Condition grading, inspection notes and explicit disposition decisions: repair, refurbish, resell, recycle, parts harvest or responsible disposal.
 - Recycling and parts-harvest completion requires material-level recovered weights; the register reports recorded recovered mass without asserting environmental impact.
 - Case history, actor attribution, audit events, server-generated case numbers and HTTPS evidence references. No file upload or remote fetch.
+
+
+## Milestone 10 — Governance audit explorer & evidence export
+- Owner/admin audit explorer with tenant-scoped search, exact action/entity filters, date windows and bounded pagination.
+- Filter-matched CSV evidence snapshots with a 5,000-event export cap, visible truncation signal and spreadsheet-formula neutralization.
+- Audit records use immutable event fields and compound organization/time indexes for common review queries.
+- No cross-tenant access, audit mutation endpoint, external compliance attestation or cryptographic signature is implied by the export.
