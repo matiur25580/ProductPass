@@ -21,7 +21,7 @@ export default function TakeBackWorkspace({api,role}:Props){
  {error&&<p className="notice">{error}</p>}
  {canManage&&<form className="form-card" onSubmit={create}><h3>Open take-back request</h3><div className="form-grid">
  <label>Product<select required value={form.productId} onChange={e=>setForm({...form,productId:e.target.value})}><option value="">Select product</option>{products.map(p=><option key={p._id} value={p._id}>{p.productCode} · {p.name}</option>)}</select></label>
- <label>Return reason<select value={form.returnReason} onChange={e=>setForm({...form,returnReason:e.target.value})}>{["end_of_use","defect","upgrade","recall","wrong_item","other"].map(x=><option key={x}>{x.replace(/_/g," ")}</option>)}</select></label>
+ <label>Return reason<select value={form.returnReason} onChange={e=>setForm({...form,returnReason:e.target.value})}>{["end_of_use","defect","upgrade","recall","wrong_item","other"].map(x=><option key={x} value={x}>{x.replace(/_/g," ")}</option>)}</select></label>
  <label>Return channel<select value={form.sourceChannel} onChange={e=>setForm({...form,sourceChannel:e.target.value})}>{["customer_return","retailer_return","service_center","partner_collection"].map(x=><option key={x}>{x.replace(/_/g," ")}</option>)}</select></label>
  <label>Evidence reference (HTTPS)<input type="url" placeholder="https://" value={form.evidenceUrl} onChange={e=>setForm({...form,evidenceUrl:e.target.value})}/></label></div>
  <label>Return details<textarea required minLength={10} maxLength={2000} value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label><button disabled={busy||!form.productId}>Open take-back case</button></form>}
