@@ -62,3 +62,12 @@ Every internal record is tenant-scoped using the authenticated membership. Publi
 - WarrantyClaim stores immutable claim details and a server-generated claim number; status transitions are constrained and conditionally updated to prevent duplicate/concurrent decisions.
 - Every registration, claim submission and state change emits an audit event. All reads and writes are filtered by authenticated membership organization ID.
 - Evidence is an HTTPS reference only. No upload, remote fetch, payment, refund, or third-party adjudication integration is implemented.
+
+
+## Milestone 9 circular take-back boundary
+- TakeBackCase is tenant/product scoped with a unique tenant/case-number index and tenant/status/date and tenant/product/date query indexes. Product ownership is verified before opening a case.
+- Case identity, return reason, channel and initial description are immutable. Tenant and actor IDs are derived from the authenticated principal, never accepted from the client.
+- The workflow is forward-only: requested → received → assessed → processing → completed, with rejection permitted before processing. Conditional status updates guard concurrent transitions.
+- Assessment requires a condition grade and inspection notes; processing requires a disposition. Recycling and parts-harvest completion requires recorded material names and positive recovered weights.
+- Each transition appends case history and an audit event. Evidence is an HTTPS reference only; no uploads, URL fetching or third-party recycler verification occur.
+- Recovered mass is deterministic aggregation of submitted weights, not a carbon, waste-diversion or environmental-performance score. Chain-of-custody events remain separately append-only and are not silently mutated by take-back updates.
