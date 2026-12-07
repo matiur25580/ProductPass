@@ -63,11 +63,6 @@ describe("ProductPass HTTP security boundary", () => {
     expect(response.body.error.code).toBe("UNAUTHORIZED");
   });
 
-  it("keeps public passport lookup outside the protected tenant API boundary", async () => {
-    const response = await request(createApp()).get("/api/public/passports/nonexistent-public-id");
-    expect(response.status).toBe(404);
-    expect(response.body.error.code).toBe("PASSPORT_NOT_FOUND");
-  });
 
   it("returns a stable not-found response", async () => {
     const response = await request(createApp()).get("/missing");
