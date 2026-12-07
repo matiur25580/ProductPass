@@ -83,3 +83,12 @@ Corrective actions are scoped to the authenticated workspace and linked to an ex
 - PATCH /warranty-claims/:id/status — permitted roles advance claims through submitted → under_review → approved/rejected → fulfilled/closed. Every transition requires at least 10 characters of rationale and uses a conditional update to prevent concurrent decisions.
 - Claim numbers and actor/tenant IDs are server-generated. Registration, claim submission and every decision are audited. HTTPS evidence references are metadata only; no upload or URL fetching is performed.
 - This workflow records warranty administration; it is not legal adjudication, payment/refund processing or an external warranty-provider integration.
+
+
+## Circular take-back & recovery (Milestone 9)
+- `GET /take-backs?productId=&status=&page=&limit=` — tenant-scoped paginated take-back register; response includes computed `recoveredMassKg`.
+- `POST /products/:id/take-backs` — owner/admin/manufacturer/service_partner opens a product-linked case (`returnReason,sourceChannel,description`, optional HTTPS `evidenceUrl`). Case number and tenant/actor scope are server-generated.
+- `PATCH /take-backs/:id/status` — owner/admin/manufacturer/service_partner advances `requested → received → assessed → processing → completed`; requested/received/assessed cases may be rejected. Every transition requires at least 10 characters of rationale.
+- Assessment transition requires `conditionGrade` and `assessmentNotes`; processing transition requires a `disposition` (`repair,refurbish,resell,recycle,parts_harvest,responsible_disposal`). Recycling/parts-harvest completion requires recorded `recoveredMaterials[]` with positive `weightKg` values.
+- Case history records each state, actor, timestamp and rationale; all changes emit tenant audit events and use conditional state updates to prevent concurrent transitions.
+- Recovered mass is the sum of recorded material weights, rounded to 0.001 kg. It is an operational quantity, not a lifecycle-impact calculation or recycler certification. Chain-of-custody events remain a separate append-only record.
