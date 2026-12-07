@@ -80,3 +80,58 @@ Public product claims require source attribution and are not independent certifi
 - Filter-matched CSV evidence snapshots with a 5,000-event export cap, visible truncation signal and spreadsheet-formula neutralization.
 - Audit records use immutable event fields and compound organization/time indexes for common review queries.
 - No cross-tenant access, audit mutation endpoint, external compliance attestation or cryptographic signature is implied by the export.
+
+
+---
+
+## Enterprise project guide
+
+### Product positioning
+Product lifecycle teams connect identity, materials, provenance, service history, safety, supplier assurance, warranty and circular recovery records.
+
+### Capability map
+- Digital product passport overview
+- Product identity registry
+- Materials and composition
+- Provenance and chain of custody
+- Product service history
+- Safety notice and recall response
+- Corrective action assurance
+- Supplier qualification
+- Regulatory market dossiers
+- Warranty and claims operations
+- Circular take-back and recovery
+- Governance audit explorer
+
+### Architecture and engineering approach
+Build on the repository's existing React, TypeScript, Express and MongoDB/Mongoose foundation. Keep domain rules and authorization in the API, validate untrusted input at boundaries, and preserve tenant scope and auditable workflow decisions where implemented.
+
+### Security and operational guidance
+- Keep production secrets outside source control; use managed secret injection and HTTPS.
+- Apply least privilege, bounded pagination, validated lifecycle transitions and server-side authorization.
+- Treat the frontend as a user-experience layer, not a security boundary.
+- The feature and integration boundaries documented in the milestone notes remain authoritative.
+
+### Quality gates
+Run the repository's documented typecheck, test, lint/format and build commands before release. Verify CI against the exact commit being reviewed.
+
+### Industry-aligned roadmap candidates
+Potential future investments include SSO/MFA, lifecycle-based provisioning, event-driven integrations with retry/idempotency contracts, richer observability and service objectives, accessibility verification, retention controls, recovery exercises and threat-model review. These are candidates, not claims of delivered functionality.
+
+## Illustrative dashboard gallery
+The 12 dashboard concepts below are arranged in a **single vertical column**. All records, counts and chart values are fictional sample data. These are illustrative mockups, not captured product screenshots, live metrics or proof that every pictured workflow is implemented.
+
+![ProductPass — 12 illustrative dashboard concepts](docs/assets/dashboard-gallery.svg)
+
+1. **Digital product passport overview** — A concept view showing the workflow context, operational signals and review priorities for digital product passport overview.
+2. **Product identity registry** — A concept view showing the workflow context, operational signals and review priorities for product identity registry.
+3. **Materials and composition** — A concept view showing the workflow context, operational signals and review priorities for materials and composition.
+4. **Provenance and chain of custody** — A concept view showing the workflow context, operational signals and review priorities for provenance and chain of custody.
+5. **Product service history** — A concept view showing the workflow context, operational signals and review priorities for product service history.
+6. **Safety notice and recall response** — A concept view showing the workflow context, operational signals and review priorities for safety notice and recall response.
+7. **Corrective action assurance** — A concept view showing the workflow context, operational signals and review priorities for corrective action assurance.
+8. **Supplier qualification** — A concept view showing the workflow context, operational signals and review priorities for supplier qualification.
+9. **Regulatory market dossiers** — A concept view showing the workflow context, operational signals and review priorities for regulatory market dossiers.
+10. **Warranty and claims operations** — A concept view showing the workflow context, operational signals and review priorities for warranty and claims operations.
+11. **Circular take-back and recovery** — A concept view showing the workflow context, operational signals and review priorities for circular take-back and recovery.
+12. **Governance audit explorer** — A concept view showing the workflow context, operational signals and review priorities for governance audit explorer.
