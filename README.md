@@ -65,3 +65,11 @@ Public product claims require source attribution and are not independent certifi
 - Claim workflow: submitted → under review → approved/rejected → fulfilled/closed, with conditional transitions and mandatory decision rationale.
 - Tenant-scoped searchable/paginated warranty and claim registers, unique workspace serial/claim identifiers, role-gated operations and append-only audit events.
 - Warranty evidence is reference metadata only. ProductPass does not adjudicate legal rights, process refunds, upload files or fetch external URLs.
+
+
+## Milestone 9 — Circular take-back & recovery operations
+- Product-linked, tenant-scoped take-back cases for end-of-use returns, defects, upgrades, recalls and retailer/service/collection channels.
+- Controlled intake → receipt → assessment → processing → completion workflow, with rejection paths and conditional state updates.
+- Condition grading, inspection notes and explicit disposition decisions: repair, refurbish, resell, recycle, parts harvest or responsible disposal.
+- Recycling and parts-harvest completion requires material-level recovered weights; the register reports recorded recovered mass without asserting environmental impact.
+- Case history, actor attribution, audit events, server-generated case numbers and HTTPS evidence references. No file upload or remote fetch.
