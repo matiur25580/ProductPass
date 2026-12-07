@@ -9,7 +9,7 @@ This matrix separates current automated checks from security properties that req
 | Liveness/readiness | Supertest checks liveness and database readiness response shape | Stable health contracts; readiness status follows DB connectivity |
 | Anonymous access boundary | Parameterized HTTP tests cover 38 protected route/method combinations | Missing bearer credentials are rejected before protected handlers |
 | Token parsing | Malformed bearer token regression | Invalid token is rejected with 401 |
-| Public passport projection | Unknown public ID returns PASSPORT_NOT_FOUND without auth | Public lookup remains intentionally unauthenticated |
+| Public passport projection | Route is mounted before the bearer-auth middleware; database-backed projection behavior is not exercised by the anonymous smoke suite | Public lookup is intentionally unauthenticated; field allowlist and tenant-safe projection still need integration tests |
 | Routing/error contract | Unknown route regression | Stable 404 envelope |
 | Domain state machines | Unit tests for recall, corrective action, supplier assessment, regulatory dossier, warranty claim and take-back transitions | Forward-only and terminal transition rules at helper level |
 | Chain integrity | SHA-256 chain tests for valid chain, payload tampering and sequence gaps | Deterministic hash-chain verification behavior |
