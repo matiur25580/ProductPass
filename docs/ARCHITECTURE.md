@@ -54,3 +54,11 @@ Every internal record is tenant-scoped using the authenticated membership. Publi
 - Only owner/admin can approve or reject; owner/admin/manufacturer can submit. Review rationale is mandatory and expired dossiers cannot be approved.
 - Evidence is reference metadata only (HTTPS URL, optional SHA-256 digest and evidence expiry). The API never uploads or fetches evidence.
 - Expiry-aware validity is projected at read time. A dossier being approved is an internal workflow decision, not an external regulatory certification.
+
+
+## Milestone 8 warranty operations boundary
+- WarrantyRegistration is tenant/product scoped with a unique tenant/serial index. Product ownership is checked before registration; organization and actor IDs are server-derived.
+- Coverage eligibility is evaluated against server time and active registration status when a claim is submitted. Client timestamps cannot override coverage checks.
+- WarrantyClaim stores immutable claim details and a server-generated claim number; status transitions are constrained and conditionally updated to prevent duplicate/concurrent decisions.
+- Every registration, claim submission and state change emits an audit event. All reads and writes are filtered by authenticated membership organization ID.
+- Evidence is an HTTPS reference only. No upload, remote fetch, payment, refund, or third-party adjudication integration is implemented.
