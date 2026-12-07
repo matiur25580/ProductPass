@@ -57,3 +57,11 @@ Public product claims require source attribution and are not independent certifi
 - Immutable dossier versions with requirement statements, assessment notes, HTTPS evidence references, optional SHA-256 digests and validity dates.
 - Owner/admin review decisions with mandatory rationale; expired evidence cannot be approved.
 - Tenant-scoped dossier register with market/status filters and expiry-aware validity projection. ProductPass records evidence and workflow decisions; it does not provide legal advice or certify compliance.
+
+
+## Milestone 8 — Warranty entitlement & claims operations
+- Tenant-scoped warranty registrations tied to an owned product and serial number, with customer, purchase date, coverage window, terms and HTTPS evidence reference.
+- Claim eligibility is checked server-side against active coverage dates at submission time; out-of-window and void registrations cannot receive claims.
+- Claim workflow: submitted → under review → approved/rejected → fulfilled/closed, with conditional transitions and mandatory decision rationale.
+- Tenant-scoped searchable/paginated warranty and claim registers, unique workspace serial/claim identifiers, role-gated operations and append-only audit events.
+- Warranty evidence is reference metadata only. ProductPass does not adjudicate legal rights, process refunds, upload files or fetch external URLs.
