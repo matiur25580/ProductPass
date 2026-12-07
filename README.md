@@ -135,3 +135,8 @@ The 12 dashboard concepts below are arranged in a **single vertical column**. Al
 10. **Warranty and claims operations** — A concept view showing the workflow context, operational signals and review priorities for warranty and claims operations.
 11. **Circular take-back and recovery** — A concept view showing the workflow context, operational signals and review priorities for circular take-back and recovery.
 12. **Governance audit explorer** — A concept view showing the workflow context, operational signals and review priorities for governance audit explorer.
+
+
+## API and security references
+- [Current API reference](docs/API.md) — route inventory, lifecycle contracts, access boundaries and integration limitations.
+- [Security test matrix](docs/security-test-matrix.md) — existing automated evidence and prioritized tenant-isolation/RBAC test gaps.
